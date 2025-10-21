@@ -237,7 +237,7 @@ class Events(object):
         return "Events(%s)" % self.src
 
 
-class People(object):
+class People():
 
     def __init__(self, params=None):
         self.src = self._validate_people_params(params)
