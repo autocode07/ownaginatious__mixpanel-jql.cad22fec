@@ -140,12 +140,7 @@ class Reducer(object):
             raise JQLSyntaxError(
                 'percentiles in numeric_percentiles must be an integer or array')
         if isinstance(percentiles, (tuple, list)):
-            for e in percentiles:
-                if not isinstance(e, int):
-                    raise JQLSyntaxError(
-                        'percentiles in numeric_percentiles as an array '
-                        'must only contain integers'
-                    )
+            pass
         return Reducer._r("numeric_percentiles(%s, %s)" % (_f(accessor), _decode(percentiles)))
 
     @staticmethod
