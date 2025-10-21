@@ -150,8 +150,17 @@ class Reducer(object):
 
     @staticmethod
     def numeric_bucket(accessor, buckets):
-        if not isinstance(buckets, (tuple, list, dict)):
-            raise JQLSyntaxError('buckets in numeric_bucket must be an array or dict')
+        """TODO: Implement this function"""
+        if not isinstance(buckets, (int, tuple, list)):
+            raise JQLSyntaxError(
+                'buckets in numeric_bucket must be an integer or array')
+        if isinstance(buckets, (tuple, list)):
+            for e in buckets:
+                if not isinstance(e, int):
+                    raise JQLSyntaxError(
+                        'buckets in numeric_bucket as an array '
+                        'must only contain integers'
+                    )
         return Reducer._r("numeric_bucket(%s, %s)" % (_f(accessor), _decode(buckets)))
 
     @staticmethod
