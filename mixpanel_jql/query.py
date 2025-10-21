@@ -199,9 +199,6 @@ class RequestsStreamWrapper(object):
 
 class Events(object):
 
-    def __init__(self, params=None):
-        self.src = self._validate_event_params(params)
-
     def _validate_event_params(self, params):
         if not params:
             return "{}"
@@ -232,6 +229,9 @@ class Events(object):
             else:
                 raise JQLSyntaxError('"%s" is not a valid key in event_params' % k)
         return json.dumps(params)
+
+    def __init__(self, params=None):
+        self.src = self._validate_event_params(params)
 
     def __str__(self):
         return "Events(%s)" % self.src
