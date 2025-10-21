@@ -376,11 +376,6 @@ class JQL(object):
         jql.operations += ("flatten()",)
         return jql
 
-    def sort_asc(self, accessor):
-        jql = self._clone()
-        jql.operations += ("sortAsc(%s)" % _f(accessor),)
-        return jql
-
     def sort_desc(self, accessor):
         jql = self._clone()
         jql.operations += ("sortDesc(%s)" % _f(accessor),)
@@ -423,12 +418,3 @@ class JQL(object):
         script = "function main() { return %s%s; }" %\
            (self.source, "".join(".%s" % i for i in self.operations))
         return script
-
-    def send(self):
-        with closing(requests.post(self.ENDPOINT % self.VERSION,
-                                   auth=HTTPBasicAuth(self.api_secret, ''),
-                                   data={'script': str(self)},
-                                   stream=True)) as resp:
-            resp.raise_for_status()
-            for row in ijson.items(RequestsStreamWrapper(resp), 'item'):
-                yield row
