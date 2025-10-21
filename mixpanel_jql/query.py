@@ -268,7 +268,7 @@ class People(object):
         return "People(%s)" % self.src
 
 
-class JQL(object):
+class JQL():
 
     ENDPOINT = 'https://mixpanel.com/api/%s/jql'
     VERSION = '2.0'
