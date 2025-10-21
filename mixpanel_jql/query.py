@@ -160,8 +160,6 @@ class Reducer(object):
 
     @staticmethod
     def apply_group_limits(limits, global_limit):
-        if not isinstance(limits, (tuple, list)):
-            raise JQLSyntaxError('limits in apply_group_limits must be iterable')
         if not isinstance(global_limit, int):
             raise JQLSyntaxError('global_limit in apply_group_limits must be an integer')
         return Reducer._r("applyGroupLimits(%s, %s)" % (_decode(limits), global_limit))
